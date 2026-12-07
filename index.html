@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <meta name="description" content="Meet amazing animals, explore their habitats, and discover simple ways to care for wildlife.">
+    <title>Wild Discoveries — Explore the natural world</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Wild Discoveries home">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span>Wild <em>Discoveries</em></span>
+            </a>
+            <div class="nav-links">
+                <a href="#explorer">Animal explorer</a>
+                <a href="#conservation">Conservation</a>
+                <a class="nav-cta" href="#about">Our mission <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="hero-image" role="img" aria-label="A lion walking through the grass of the savanna"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-content container">
+                <p class="eyebrow"><span class="eyebrow-line"></span> A little closer to nature</p>
+                <h1 id="hero-title">The wild is full<br>of <em>wonder.</em></h1>
+                <p class="hero-copy">Meet remarkable animals, uncover the places they call home, and find out how we can help protect them.</p>
+                <a class="button button-light" href="#explorer">Start exploring <span aria-hidden="true">↓</span></a>
+                <div class="hero-note"><span class="note-dot"></span> A curious little guide to life on Earth</div>
+            </div>
+            <p class="hero-photo-credit" id="hero-photo-credit"></p>
+            <div class="hero-index" aria-hidden="true">01 / DISCOVER</div>
+        </section>
+
+        <section class="intro section-wrap" id="about" aria-labelledby="intro-title">
+            <p class="eyebrow eyebrow-dark">Welcome, nature lover</p>
+            <div class="intro-row">
+                <h2 id="intro-title">Big world.<br><em>Endless stories.</em></h2>
+                <div class="intro-copy">
+                    <p>Special attention given to Africa. Wild Discoveries is a friendly field guide to wildlife across the continent, from forests and savannas to rivers and reefs.</p>
+                    <a class="text-link" href="#conservation">Why wildlife needs us <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="intro-stats" aria-label="What you can discover">
+                <div><span class="stat-number">01</span><span class="stat-label">Meet the animals</span></div>
+                <div><span class="stat-number">02</span><span class="stat-label">Explore their habitats</span></div>
+                <div><span class="stat-number">03</span><span class="stat-label">Learn how to help</span></div>
+            </div>
+        </section>
+
+        <section class="explorer section-wrap" id="explorer" aria-labelledby="explorer-title">
+            <div class="section-topline">
+                <p class="eyebrow eyebrow-dark">Curiosity starts here</p>
+                <span class="section-number">01 — ANIMAL EXPLORER</span>
+            </div>
+            <div class="section-heading">
+                <h2 id="explorer-title">Who will you <em>meet?</em></h2>
+                <p>Meet 41 species, from African wildlife to remarkable animals from around the world. Open a field guide for quick facts about each animal’s home, food, behaviour, young, and conservation status.</p>
+            </div>
+            <div class="explorer-tools">
+                <label class="search-box">
+                    <span class="visually-hidden">Search animals by common name</span>
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="animal-search" type="search" placeholder="Search by common name..." autocomplete="off">
+                </label>
+                <div class="filter-list" role="group" aria-label="Filter animals by category">
+                    <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All Animals</button>
+                    <button class="filter-button" type="button" data-filter="mammal" aria-pressed="false">Mammals</button>
+                    <button class="filter-button" type="button" data-filter="bird" aria-pressed="false">Birds</button>
+                    <button class="filter-button" type="button" data-filter="reptile" aria-pressed="false">Reptiles</button>
+                    <button class="filter-button" type="button" data-filter="amphibian" aria-pressed="false">Amphibians</button>
+                    <button class="filter-button" type="button" data-filter="fish" aria-pressed="false">Fish</button>
+                    <button class="filter-button" type="button" data-filter="marine" aria-pressed="false">Marine Animals</button>
+                </div>
+            </div>
+            <div class="animal-grid" id="animal-grid" aria-live="polite"></div>
+            <button class="button load-more-button" id="load-more-animals" type="button" hidden>Load More Animals</button>
+            <p class="empty-state" id="empty-state" hidden>No animals match that search. Try another name.</p>
+            <p class="image-credit">Photo credits and licences are shown with each animal. Open a profile for its sources and further reading.</p>
+        </section>
+
+        <section class="did-you-know-section" id="did-you-know" aria-labelledby="did-you-know-title">
+            <div class="featured-fact section-wrap">
+                <div class="featured-fact-media">
+                    <img id="featured-fact-image" src="" alt="" loading="lazy" decoding="async">
+                    <p class="featured-fact-photo-credit" id="featured-fact-photo-credit"></p>
+                </div>
+                <div class="featured-fact-content">
+                    <div class="section-topline">
+                        <p class="eyebrow eyebrow-dark">A little surprise from the wild</p>
+                        <span class="section-number">02 — DID YOU KNOW?</span>
+                    </div>
+                    <h2 id="did-you-know-title">Did you <em>know?</em></h2>
+                    <p class="featured-fact-animal" id="featured-fact-animal"></p>
+                    <p class="featured-fact-scientific" id="featured-fact-scientific"></p>
+                    <p class="featured-fact-text" id="featured-fact-text" aria-live="polite"></p>
+                    <p class="source-citation featured-fact-source" id="featured-fact-source" aria-live="polite"></p>
+                    <div class="featured-fact-actions">
+                        <button class="button" id="discover-another-fact" type="button">Discover Another Fact <span aria-hidden="true">↻</span></button>
+                        <button class="featured-fact-profile" id="explore-fact-profile" type="button"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="conservation" id="conservation" aria-labelledby="conservation-title">
+            <div class="conservation-inner section-wrap">
+                <div class="conservation-copy">
+                    <div class="section-topline">
+                        <p class="eyebrow">A hopeful place to begin</p>
+                        <span class="section-number">03 — CONSERVATION CORNER</span>
+                    </div>
+                    <h2 id="conservation-title">Wild places need<br><em>room to thrive.</em></h2>
+                    <p class="conservation-lead">Savannahs, rainforests, wetlands, deserts, mountains, and seas each support distinctive wildlife. Healthy, connected habitats provide food, water, breeding places, and routes to move. Land conversion, roads, mining, pollution, unsustainable fishing, and climate change are shrinking or altering these places.</p>
+                    <a class="button button-light" href="#small-steps">Find your small step <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="conservation-visual" role="img" aria-label="A sea turtle swimming through clear ocean water">
+                    <span class="visual-caption">Healthy habitats help wildlife and people.</span>
+                    <span class="conservation-photo-credit" id="conservation-photo-credit"></span>
+                </div>
+            </div>
+            <div class="status-band section-wrap">
+                <div class="status-intro">
+                    <span class="status-icon" aria-hidden="true">✳</span>
+                    <div>
+                        <h3>Why biodiversity matters</h3>
+                        <p>Healthy ecosystems sustain wildlife and people.</p>
+                    </div>
+                </div>
+                <p>Many species together support pollination, healthy soils, clean water, and productive fisheries. Roads, fences, and expanding farms can fragment habitats and block seasonal movement. Corridors, restoration, and safer fishing help; communities guide local plans, researchers monitor change, rangers protect habitats, and wildlife veterinarians support animal health and disease surveillance.</p>
+            </div>
+            <div class="conservation-notes section-wrap">
+                <article>
+                    <span class="note-label">OPEN GRASSLANDS</span>
+                    <h3>Savannahs</h3>
+                    <p>Seasonal grasses and scattered trees feed herds of zebra and antelope. Lions, cheetahs, and wild dogs depend on these open landscapes for prey and room to roam.</p>
+                </article>
+                <article>
+                    <span class="note-label">FORESTS</span>
+                    <h3>Rainforests</h3>
+                    <p>Rain-soaked canopies shelter forest elephants, gorillas, monkeys, and birds. Connected forests provide food, cover, and pathways across the Congo Basin.</p>
+                </article>
+                <article>
+                    <span class="note-label">FRESH WATER</span>
+                    <h3>Wetlands and rivers</h3>
+                    <p>Seasonally flooded marshes, lakes, and riverbanks offer rich feeding and breeding grounds. Fish, frogs, hippos, and waterbirds rely on clean water and natural flows.</p>
+                </article>
+                <article>
+                    <span class="note-label">DRYLANDS</span>
+                    <h3>Deserts and the Sahel</h3>
+                    <p>Rain is scarce and temperatures can be extreme, so wildlife must conserve water. Addax, fennec foxes, and desert-adapted reptiles survive where food and shade are limited.</p>
+                </article>
+                <article>
+                    <span class="note-label">HIGH PLACES</span>
+                    <h3>Mountains</h3>
+                    <p>Cool slopes shift from forest to alpine grassland. Mountain gorillas, colobus monkeys, and highland birds depend on these distinct habitats.</p>
+                </article>
+                <article>
+                    <span class="note-label">COASTS AND OCEANS</span>
+                    <h3>Marine environments</h3>
+                    <p>Coral reefs, mangroves, and seagrass beds shelter life along Africa’s coasts. Sea turtles, reef fish, and dugongs use these habitats for food and refuge.</p>
+                </article>
+            </div>
+            <div class="threatened-species section-wrap">
+                <p class="note-label">SPECIES NEEDING SPECIAL CARE</p>
+                <p>Black rhinoceros <span>Critically Endangered</span> · African wild dog <span>Endangered</span> · Grevy’s zebra <span>Endangered</span> · Grey crowned crane <span>Endangered</span></p>
+                <p class="status-caveat">These are global IUCN categories. Assessment dates differ, and a species’ status can change; check its linked profile for the latest assessment.</p>
+            </div>
+            <div class="conservation-references section-wrap" aria-labelledby="conservation-sources-title">
+                <h3 id="conservation-sources-title">Sources and Further Reading</h3>
+                <ul class="conservation-reference-grid">
+                    <li>
+                        <strong>Species status and threat categories</strong>
+                        <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener noreferrer">The IUCN Red List of Threatened Species — IUCN</a>
+                    </li>
+                    <li>
+                        <strong>Connected landscapes in southern Africa</strong>
+                        <a href="https://www.peaceparks.org/transfrontier-conservation-areas/kavango-zambezi/" target="_blank" rel="noopener noreferrer">Kavango–Zambezi Transfrontier Conservation Area — Peace Parks Foundation</a>
+                    </li>
+                    <li>
+                        <strong>Restoring degraded land in the Sahel</strong>
+                        <a href="https://www.unccd.int/our-work/ggwi" target="_blank" rel="noopener noreferrer">Great Green Wall Initiative — United Nations Convention to Combat Desertification (UNCCD)</a>
+                    </li>
+                    <li>
+                        <strong>Wetland and savannah conservation with communities</strong>
+                        <a href="https://www.africanparks.org/the-parks/akagera" target="_blank" rel="noopener noreferrer">Akagera National Park — African Parks</a>
+                    </li>
+                    <li>
+                        <strong>Mountain gorilla recovery and cross-border partnerships</strong>
+                        <a href="https://igcp.org/" target="_blank" rel="noopener noreferrer">International Gorilla Conservation Programme</a>
+                    </li>
+                    <li>
+                        <strong>Biodiversity and ecosystem benefits</strong>
+                        <a href="https://www.ipbes.net/global-assessment" target="_blank" rel="noopener noreferrer">Global Assessment Report on Biodiversity and Ecosystem Services — IPBES</a>
+                    </li>
+                    <li>
+                        <strong>Wildlife health and disease surveillance</strong>
+                        <a href="https://www.woah.org/en/what-we-do/animal-health-and-welfare/wildlife-health/" target="_blank" rel="noopener noreferrer">Wildlife Health — World Organisation for Animal Health (WOAH)</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="veterinary-corner" id="veterinary-corner" aria-labelledby="veterinary-title">
+            <div class="veterinary-intro section-wrap">
+                <div class="veterinary-intro-copy">
+                    <div class="section-topline">
+                        <p class="eyebrow eyebrow-dark">Care for wild lives</p>
+                        <span class="section-number">04 — VETERINARY CORNER</span>
+                    </div>
+                    <h2 id="veterinary-title">Wildlife Veterinary <em>Corner</em></h2>
+                    <p>Wildlife veterinary medicine cares for individual animals and the health of whole populations. Explore how vets investigate illness, treat injuries, and work with conservation teams to protect animals in the wild.</p>
+                </div>
+                <figure class="veterinary-feature-photo">
+                    <img id="veterinary-feature-image" alt="" loading="lazy" decoding="async">
+                    <figcaption>
+                        <span>African wild dog in the field</span>
+                        <span class="veterinary-photo-credit" id="veterinary-photo-credit"></span>
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="veterinary-category-grid section-wrap">
+                <article class="veterinary-category">
+                    <div class="veterinary-category-heading">
+                        <span>01</span>
+                        <h3>Wildlife Diseases</h3>
+                    </div>
+                    <article class="veterinary-topic" id="vet-topic-rabies" tabindex="-1" data-animals="wild-dog hyena">
+                        <h4>Rabies at the wildlife edge</h4>
+                        <p>Rabies is a virus that attacks the nervous system of mammals. It can spread through saliva, usually by a bite, so domestic dogs, wild carnivores, people, and their shared landscapes all matter.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.who.int/news-room/fact-sheets/detail/rabies" target="_blank" rel="noopener noreferrer">Rabies fact sheet — World Health Organization (WHO)</a></p>
+                    </article>
+                    <article class="veterinary-topic" id="vet-topic-foot-and-mouth" tabindex="-1" data-animals="buffalo">
+                        <h4>Foot-and-mouth disease</h4>
+                        <p>This highly contagious virus affects cloven-hoofed animals, including cattle and wild African buffalo. Monitoring is important where livestock and wildlife share grazing areas.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.woah.org/en/disease/foot-and-mouth-disease/" target="_blank" rel="noopener noreferrer">Foot-and-mouth disease — World Organisation for Animal Health (WOAH)</a></p>
+                    </article>
+                </article>
+                <article class="veterinary-category">
+                    <div class="veterinary-category-heading">
+                        <span>02</span>
+                        <h3>Wildlife Diagnosis and Treatment</h3>
+                    </div>
+                    <article class="veterinary-topic" id="vet-topic-read-the-signs" tabindex="-1" data-animals="black-rhino ostrich lesser-flamingo secretarybird fish-eagle lilac-roller kori-bustard grey-crowned-crane marabou">
+                        <h4>Read the signs</h4>
+                        <p>Before handling an animal, a vet may observe its breathing, movement, feeding, and behaviour. Changes in a rhino’s walk or a bird’s flight can help guide the next step.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.woah.org/en/what-we-do/animal-health-and-welfare/wildlife-health/" target="_blank" rel="noopener noreferrer">Wildlife Health — World Organisation for Animal Health (WOAH)</a></p>
+                    </article>
+                    <article class="veterinary-topic">
+                        <h4>Tests with a purpose</h4>
+                        <p>Fecal checks, blood tests, X-rays, or ultrasound can answer different questions about parasites, illness, or injury. The choice depends on the animal and the signs, with care taken to limit stress.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.woah.org/en/what-we-do/animal-health-and-welfare/wildlife-health/" target="_blank" rel="noopener noreferrer">Wildlife Health — World Organisation for Animal Health (WOAH)</a></p>
+                    </article>
+                </article>
+                <article class="veterinary-category">
+                    <div class="veterinary-category-heading">
+                        <span>03</span>
+                        <h3>Veterinary Procedures</h3>
+                    </div>
+                    <article class="veterinary-topic" id="vet-topic-immobilisation" tabindex="-1" data-animals="elephant black-rhino">
+                        <h4>Careful immobilisation</h4>
+                        <p>Some examinations of elephants or rhinos require temporary immobilisation by a trained wildlife veterinary team. Vets monitor breathing, body temperature, and recovery because every procedure carries risks.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.woah.org/en/what-we-do/animal-health-and-welfare/wildlife-health/" target="_blank" rel="noopener noreferrer">Wildlife Health — World Organisation for Animal Health (WOAH)</a>. This is general background, not a procedural guide.</p>
+                    </article>
+                    <article class="veterinary-topic" id="vet-topic-rescue-rehabilitation" tabindex="-1" data-animals="green-turtle">
+                        <h4>Rescue and rehabilitation</h4>
+                        <p>A vulture with an injured wing or a sea turtle caught in fishing line may need stabilisation and species-specific care before it can return to the wild.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.fisheries.noaa.gov/national/marine-life-distress/sea-turtle-stranding-and-salvage-network" target="_blank" rel="noopener noreferrer">Sea Turtle Stranding and Salvage Network — NOAA Fisheries</a> (sea turtle response)</p>
+                    </article>
+                </article>
+                <article class="veterinary-category">
+                    <div class="veterinary-category-heading">
+                        <span>04</span>
+                        <h3>Wildlife Physiology and Adaptations</h3>
+                    </div>
+                    <article class="veterinary-topic" id="vet-topic-elephant-heat" tabindex="-1" data-animals="elephant">
+                        <h4>How elephants lose heat</h4>
+                        <p>An elephant’s large ears have many surface blood vessels. Flapping them helps release body heat—one useful clue when vets assess an animal in a hot savanna.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://animaldiversity.org/accounts/Loxodonta_africana/" target="_blank" rel="noopener noreferrer">African bush elephant species account — Animal Diversity Web</a></p>
+                    </article>
+                    <article class="veterinary-topic" id="vet-topic-crocodile-temperature" tabindex="-1" data-animals="nile-crocodile">
+                        <h4>A crocodile’s changing temperature</h4>
+                        <p>Nile crocodiles are ectotherms: their body temperature depends on their surroundings. They move between sun, shade, and water to warm up or cool down.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.britannica.com/animal/Nile-crocodile" target="_blank" rel="noopener noreferrer">Nile crocodile — Encyclopaedia Britannica</a></p>
+                    </article>
+                </article>
+                <article class="veterinary-category">
+                    <div class="veterinary-category-heading">
+                        <span>05</span>
+                        <h3>Conservation Medicine</h3>
+                    </div>
+                    <article class="veterinary-topic">
+                        <h4>One Health connects us</h4>
+                        <p>People, livestock, wildlife, and ecosystems share health risks. Vets, ecologists, and public-health teams work together to understand and reduce them.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.woah.org/en/what-we-do/global-initiatives/one-health/" target="_blank" rel="noopener noreferrer">One Health — World Organisation for Animal Health (WOAH)</a></p>
+                    </article>
+                    <article class="veterinary-topic" id="vet-topic-wildlife-changes" tabindex="-1" data-animals="buffalo lesser-flamingo grey-crowned-crane green-turtle">
+                        <h4>Watch for changes in the wild</h4>
+                        <p>Recording unusual illness or deaths among buffalo, wetland birds, or marine turtles can help teams investigate problems and plan conservation responses.</p>
+                        <p class="source-citation"><span>Further reading:</span> <a href="https://www.woah.org/en/what-we-do/animal-health-and-welfare/wildlife-health/" target="_blank" rel="noopener noreferrer">Wildlife Health — World Organisation for Animal Health (WOAH)</a></p>
+                    </article>
+                </article>
+            </div>
+        </section>
+
+        <section class="small-steps section-wrap" id="small-steps" aria-labelledby="steps-title">
+            <div class="section-topline">
+                <p class="eyebrow eyebrow-dark">Good things grow together</p>
+                <span class="section-number">05 — SMALL STEPS</span>
+            </div>
+            <div class="steps-heading">
+                <h2 id="steps-title">Ways to make a <em>difference.</em></h2>
+                <p>You don’t have to do everything. Start with one thoughtful choice.</p>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-count">01</span>
+                    <span class="step-icon" aria-hidden="true">⌕</span>
+                    <h3>Stay curious</h3>
+                    <p>Learn about local wildlife and share reliable nature stories with others.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-count">02</span>
+                    <span class="step-icon" aria-hidden="true">♧</span>
+                    <h3>Make room for nature</h3>
+                    <p>Plant native flowers, keep a little wild space, or join a local habitat clean-up.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-count">03</span>
+                    <span class="step-icon" aria-hidden="true">♡</span>
+                    <h3>Choose with care</h3>
+                    <p>Support responsible conservation groups and wildlife-friendly products.</p>
+                </article>
+            </div>
+            <p class="gentle-note"><span aria-hidden="true">✳</span> When watching wildlife, give animals space, never feed them, and follow local guidance.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner section-wrap">
+            <a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span>Wild <em>Discoveries</em></span></a>
+            <p>A little more wonder. A little more care.</p>
+            <a class="back-top" href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <dialog class="profile-dialog" id="animal-dialog" aria-labelledby="profile-name">
+        <div class="dialog-frame">
+            <button class="dialog-close" type="button" aria-label="Close animal profile">×</button>
+            <div class="dialog-image" id="profile-image"></div>
+            <div class="dialog-content">
+                <p class="eyebrow eyebrow-dark" id="profile-class"></p>
+                <h2 id="profile-name"></h2>
+                <p class="scientific-name" id="profile-scientific"></p>
+                <dl class="profile-details">
+                    <div><dt>Distribution &amp; habitat</dt><dd id="profile-habitat"></dd></div>
+                    <div><dt>Diet &amp; feeding</dt><dd id="profile-diet"></dd></div>
+                    <div><dt>Classification</dt><dd id="profile-classification"></dd></div>
+                    <div><dt>Appearance</dt><dd id="profile-appearance"></dd></div>
+                    <div><dt>Behaviour</dt><dd id="profile-behaviour"></dd></div>
+                    <div><dt>Reproduction</dt><dd id="profile-reproduction"></dd></div>
+                    <div><dt>Conservation status</dt><dd id="profile-status"></dd></div>
+                </dl>
+                <section class="did-you-know" aria-labelledby="profile-did-you-know-title">
+                    <h3 id="profile-did-you-know-title"><span aria-hidden="true">✳</span> Did you know?</h3>
+                    <ul id="profile-facts"></ul>
+                    <p class="source-citation profile-fact-source" id="profile-fact-source"></p>
+                </section>
+                <section class="profile-explore-further" id="profile-explore-further" aria-labelledby="profile-explore-title">
+                    <h3 id="profile-explore-title">Explore Further</h3>
+                    <div class="profile-explore-grid">
+                        <div class="profile-explore-group">
+                            <h4>Did You Know?</h4>
+                            <p>Open one of this animal’s facts in the featured section.</p>
+                            <ul class="profile-explore-links" id="profile-feature-links"></ul>
+                        </div>
+                        <div class="profile-explore-group">
+                            <h4>Wildlife Veterinary Corner</h4>
+                            <p id="profile-veterinary-empty" hidden>No related veterinary topics for this animal yet. We’re still growing the collection.</p>
+                            <ul class="profile-explore-links" id="profile-veterinary-links"></ul>
+                        </div>
+                    </div>
+                </section>
+                <p class="profile-photo-credit" id="profile-photo-credit"></p>
+                <div class="profile-sources">
+                    <h3>Sources and Further Reading</h3>
+                    <ul id="profile-sources"></ul>
+                </div>
+                <nav class="profile-navigation" aria-label="Animal profile navigation">
+                    <div class="profile-step-controls">
+                        <button id="previous-animal" type="button">← Previous Animal</button>
+                        <button id="next-animal" type="button">Next Animal →</button>
+                    </div>
+                    <button class="back-to-explorer" id="back-to-explorer" type="button">Back to Animal Explorer</button>
+                </nav>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>
